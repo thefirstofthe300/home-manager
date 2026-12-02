@@ -144,32 +144,14 @@ in
     gremlinSkillsPath = "/home/dseymour/workspace/github.com/gremlin/gremlin-ai-skills";
     # Fetched here, not as a flake input, so other hosts never need the local clone.
     # Bump by editing rev (after `git fetch origin` in the clone).
-    gremlinSkillsSource =
-      let
-        clone = "file:///home/dseymour/workspace/github.com/gremlin/gremlin-ai-skills";
-        jig = builtins.fetchGit {
-          url = clone;
-          ref = "EN-12184/requirements-from-ticket";
-          rev = "2894ef3e658f0084df48258c8df3dd1ee8735edf";
-        };
-        jigV2 = builtins.fetchGit {
-          url = clone;
-          ref = "jig-v2/first-build";
-          rev = "41ac4fb1ca3275adc1af3f4a9af9a77de5fe7567";
-        };
-      in
-      # jig-v2 is on its own branch, so lay its plugin and marketplace entry over the jig pin and
-      # leave jig as it is. Drop this once jig-v2 is merged and one pin carries both.
-      pkgs.runCommand "gremlin-ai-skills-with-jig-v2" { nativeBuildInputs = [ pkgs.jq ]; } ''
-        cp -r ${jig} $out
-        chmod -R u+w $out
-        cp -r ${jigV2}/ENG/jig-v2 $out/ENG/jig-v2
-        jq --slurpfile v2 ${jigV2}/.claude-plugin/marketplace.json \
-          '.plugins += ($v2[0].plugins | map(select(.name == "jig-v2")))' \
-          ${jig}/.claude-plugin/marketplace.json > $out/.claude-plugin/marketplace.json
-      '';
+    # The new jig is on jig-v2/first-build until it merges; then point ref at main.
+    gremlinSkillsSource = builtins.fetchGit {
+      url = "file:///home/dseymour/workspace/github.com/gremlin/gremlin-ai-skills";
+      ref = "jig-v2/first-build";
+      rev = "7224d4ceebea9aa7dcc98c1958801e1f0d5cc1db";
+    };
     jiraEmail = "danny.seymour@gremlin.com";
-    workSkills = [ "investigate-alert" "oncall-journal" "eng-private-edition" "eng-platform" "jig" "jig-v2" ];
+    workSkills = [ "investigate-alert" "oncall-journal" "eng-private-edition" "eng-platform" "jig" "gremlin-repos" ];
     mcp = {
       observe = true;
       jira = true;
