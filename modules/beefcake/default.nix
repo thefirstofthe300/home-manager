@@ -144,11 +144,12 @@ in
     gremlinSkillsPath = "/home/dseymour/workspace/github.com/gremlin/gremlin-ai-skills";
     # Fetched here, not as a flake input, so other hosts never need the local clone.
     # Bump by editing rev (after `git fetch origin` in the clone).
-    # The new jig is on jig-v2/first-build until it merges; then point ref at main.
+    # jig-v2/installed is a local merge of PR #123 (jig) and PR #124 (gremlin-repos);
+    # once both merge, point ref at main.
     gremlinSkillsSource = builtins.fetchGit {
       url = "file:///home/dseymour/workspace/github.com/gremlin/gremlin-ai-skills";
-      ref = "jig-v2/first-build";
-      rev = "7224d4ceebea9aa7dcc98c1958801e1f0d5cc1db";
+      ref = "jig-v2/installed";
+      rev = "35b076fe08dc6a18293b276812f88dffde1e0bd2";
     };
     jiraEmail = "danny.seymour@gremlin.com";
     workSkills = [ "investigate-alert" "oncall-journal" "eng-private-edition" "eng-platform" "jig" "gremlin-repos" ];
