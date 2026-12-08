@@ -149,7 +149,7 @@ in
     gremlinSkillsSource = builtins.fetchGit {
       url = "file:///home/dseymour/workspace/github.com/gremlin/gremlin-ai-skills";
       ref = "jig-v2/installed";
-      rev = "35b076fe08dc6a18293b276812f88dffde1e0bd2";
+      rev = "e2821a3f4ba90eba48c12327d3d4010e3564daa6";
     };
     jiraEmail = "danny.seymour@gremlin.com";
     workSkills = [ "investigate-alert" "oncall-journal" "eng-private-edition" "eng-platform" "jig" "gremlin-repos" ];
