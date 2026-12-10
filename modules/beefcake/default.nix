@@ -149,7 +149,7 @@ in
     gremlinSkillsSource = builtins.fetchGit {
       url = "file:///home/dseymour/workspace/github.com/gremlin/gremlin-ai-skills";
       ref = "jig-v2/installed";
-      rev = "e2821a3f4ba90eba48c12327d3d4010e3564daa6";
+      rev = "dc0cc4004ae5020e26cf1eec718b4e06a2843721";
     };
     jiraEmail = "danny.seymour@gremlin.com";
     workSkills = [ "investigate-alert" "oncall-journal" "eng-private-edition" "eng-platform" "jig" "gremlin-repos" ];
@@ -168,6 +168,7 @@ in
   programs.claude-code.settings.env.MEM_NO_AUTO_ADOPT = "1";
 
   programs.mcp.servers = {
+    observe-docs.url = "https://docs.observeinc.com/mcp";
     gremlin = {
       command = lib.getExe (
         pkgs.writeShellApplication {

@@ -129,12 +129,7 @@ in
 
   config = lib.mkIf cfg.enable {
     sops.secrets =
-      lib.optionalAttrs mcp.observe {
-        observe-auth-header = {
-          sopsFile = ../../secrets/common.yaml;
-        };
-      }
-      // lib.optionalAttrs (mcp.jira && cfg.gremlinSkillsPath != "") {
+      lib.optionalAttrs (mcp.jira && cfg.gremlinSkillsPath != "") {
         jira-api-token = {
           sopsFile = ../../secrets/common.yaml;
         };
@@ -296,18 +291,7 @@ in
           };
         }
         // lib.optionalAttrs mcp.observe {
-          observe = {
-            command = lib.getExe (
-              pkgs.writeShellApplication {
-                name = "observe-mcp";
-                runtimeInputs = [ pkgs.nodejs ];
-                text = ''
-                  AUTH_HEADER=$(cat ${lib.escapeShellArg config.sops.secrets.observe-auth-header.path})
-                  exec npx mcp-remote@latest "https://136981668482.observeinc.com/v1/ai/mcp" --header "Authorization:$AUTH_HEADER"
-                '';
-              }
-            );
-          };
+          observe.url = "https://136981668482.observeinc.com/v1/ai/mcp";
         }
         // lib.optionalAttrs (mcp.jira && cfg.gremlinSkillsPath != "") {
           jira-mcp = {
