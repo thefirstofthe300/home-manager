@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797037976,
-        "narHash": "sha256-fxdZqgfRK7wsDM3DMDz3cKIuCxiOHo98mkjG2o2M/9A=",
+        "lastModified": 1797214862,
+        "narHash": "sha256-LxhMenpmheleB+pRnyeA4tmMPniKH63f4JSyAc+VZUw=",
         "owner": "aaddrick",
         "repo": "claude-desktop-debian",
-        "rev": "219aa62ad04635a6bfb8d93c1dc760ecf0a6baae",
+        "rev": "3b76a6b4b1d6e5ee47f0598ee78256e0f9f80b4e",
         "type": "github"
       },
       "original": {
@@ -248,11 +248,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1797006155,
-        "narHash": "sha256-XCKSXmJP0olZSY8621Ao87G216gU2ov4NfFT6J3kOgM=",
+        "lastModified": 1797258508,
+        "narHash": "sha256-vUZ/aO0DfelIZGKKkJGvA51cS3EKaMwj+xHUk+boONU=",
         "owner": "oraios",
         "repo": "serena",
-        "rev": "1d7a441269972ab66590696bb29aaa02b4066e9d",
+        "rev": "4673e124709a056a19ec1a50ea11e7928e6645cf",
         "type": "github"
       },
       "original": {
